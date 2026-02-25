@@ -1,0 +1,56 @@
+/* TDA RAG (Green | Amber | Red) checklist – GDS-aligned colours */
+/* Green: #00703c, Amber: #f47738 (GDS orange), Red: #d4351c (GDS red) */
+
+.tda-rag-criterion {
+  border-bottom: 1px solid #b1b4b6;
+  padding-bottom: 1.5em;
+  margin-bottom: 1.5em;
+}
+.tda-rag-criterion:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.tda-rag-criterion .govuk-fieldset__legend {
+  margin-bottom: 0.25em;
+}
+.tda-rag-criterion .govuk-radios--inline {
+  margin-top: 0.75em;
+}
+.tda-rag-criterion .govuk-radios--inline .govuk-radios__item {
+  margin-right: 1.5em;
+}
+
+/* Coloured marker before each RAG option label */
+.tda-rag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.tda-rag-dot {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tda-rag-dot.tda-rag-green {
+  background-color: #00703c;
+  border-color: #00703c;
+}
+.tda-rag-dot.tda-rag-amber {
+  background-color: #f47738;
+  border-color: #f47738;
+}
+.tda-rag-dot.tda-rag-red {
+  background-color: #d4351c;
+  border-color: #d4351c;
+}
+
+/* Divider between options for clarity (optional) */
+.tda-rag-legend {
+  margin-bottom: 0.5em;
+  font-size: 0.875rem;
+  color: #505a5f;
+}

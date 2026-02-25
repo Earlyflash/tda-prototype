@@ -1,0 +1,31 @@
+{
+  "name": "tda-prototype",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "serve public",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Earlyflash/tda-prototype.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Earlyflash/tda-prototype/issues"
+  },
+  "homepage": "https://github.com/Earlyflash/tda-prototype#readme",
+  "dependencies": {
+    "govuk-frontend": "^4.6.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5",
+    "wrangler": "^4.68.1"
+  }
+}

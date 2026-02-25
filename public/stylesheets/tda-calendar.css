@@ -1,0 +1,71 @@
+/* TDA slot calendar – GDS-aligned colours */
+.tda-calendar {
+  font-family: "GDS Transport", arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 20em;
+}
+.tda-calendar th,
+.tda-calendar td {
+  border: 1px solid #b1b4b6;
+  padding: 0.5em;
+  text-align: center;
+}
+.tda-calendar th {
+  background: #f3f2f1;
+  font-weight: 700;
+}
+.tda-calendar .tda-wed-available {
+  background: #00703c;
+  color: #fff;
+  font-weight: 700;
+}
+.tda-calendar .tda-wed-available a {
+  color: #fff;
+}
+.tda-calendar .tda-wed-available a:hover {
+  color: #fff;
+  text-decoration-thickness: 2px;
+}
+.tda-calendar .tda-wed-available a:focus {
+  outline: 3px solid #fd0;
+  outline-offset: 2px;
+  color: #0b0c0c;
+}
+.tda-calendar .tda-wed-full {
+  background: #d4351c;
+  color: #fff;
+  font-weight: 700;
+}
+.tda-calendar .tda-wed-full span {
+  opacity: 0.9;
+}
+.tda-calendar .tda-other {
+  background: #fff;
+  color: #0b0c0c;
+}
+.tda-slot-legend {
+  margin-top: 1em;
+  padding: 0.75em;
+  background: #f3f2f1;
+  border-left: 4px solid #1d70b8;
+}
+.tda-slot-legend .tda-legend-item {
+  margin-bottom: 0.25em;
+}
+.tda-slot-legend .tda-legend-available {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  background: #00703c;
+  vertical-align: middle;
+  margin-right: 0.5em;
+}
+.tda-slot-legend .tda-legend-full {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  background: #d4351c;
+  vertical-align: middle;
+  margin-right: 0.5em;
+}

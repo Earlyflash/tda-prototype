@@ -1,0 +1,10 @@
+# Cloudflare Workers configuration for TDA prototype static site
+# Deploy with: npm run deploy (or npx wrangler deploy)
+
+name = "tda-prototype"
+compatibility_date = "2025-02-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

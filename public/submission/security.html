@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <title>Security alignment - Technical Design Authority - GOV.UK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d70b8">
+  <link rel="stylesheet" href="../stylesheets/govuk-frontend.min.css">
+  <link rel="icon" sizes="48x48" href="../assets/images/favicon.ico">
+  <link rel="mask-icon" href="../assets/images/govuk-mask-icon.svg" color="#1d70b8">
+  <link rel="apple-touch-icon" href="../assets/images/govuk-apple-touch-icon-180x180.png">
+</head>
+<body class="govuk-template__body">
+  <script>
+    document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+  </script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <header class="govuk-template__header">
+    <div class="govuk-header">
+      <div class="govuk-header__container govuk-width-container">
+        <div class="govuk-header__logo">
+          <a href="https://www.gov.uk" class="govuk-header__link govuk-header__link--homepage">
+            <span class="govuk-header__logotype">
+              <svg role="img" focusable="false" class="govuk-header__logotype-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 97" height="32" width="36">
+                <path fill="currentColor" d="M25 30.2c0 1 .3 1.8.8 2.5s1.2 1.1 2 1.4l.6.2v-8.6c-1 .2-1.8.5-2.4 1s-1 1.2-1 2.1v.4z"/>
+                <path fill="currentColor" d="M25 30.2c0-1 .3-1.8.8-2.5s1.2-1.1 2-1.4l.6-.2v8.6c-1-.2-1.8-.5-2.4-1s-1-1.2-1-2.1v-.4z"/>
+                <path fill="currentColor" d="M66 1.3L34.2 41.6h8.4L66 18.4l23.4 23.2h8.4L66 1.3z"/>
+                <path fill="currentColor" d="M.8 91.9l14.2-43.5 8.4 8.4L.8 91.9zm22.6-43.5l14.2 43.5 8.4-8.4-22.6-35.1zm63.2 0l14.2 43.5 8.4-8.4-22.6-35.1zM66 18.4v73.2l32.8-50.4h-8.4L66 18.4zm0 73.2L33.2 41.6h-8.4L66 91.6V18.4z"/>
+              </svg>
+              <span class="govuk-header__logotype-text">GOV.UK</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag">Prototype</strong>
+        <span class="govuk-phase-banner__text">This is a prototype. It does not store or process any data.</span>
+      </p>
+    </div>
+    <main class="govuk-main-wrapper govuk-main-wrapper--l" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <a href="architecture.html" class="govuk-back-link">Back</a>
+          <h1 class="govuk-heading-xl">Security alignment</h1>
+          <p class="govuk-body">Confirm you have addressed each criterion in your submission. The current GOV.UK security standard is GovS007. Use the guidance links for full details.</p>
+          <form action="data.html" method="get">
+            <div class="govuk-form-group">
+              <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                  <h2 class="govuk-fieldset__heading">Checklist</h2>
+                </legend>
+                <div id="sec-hint" class="govuk-hint">Tick each item when you have addressed it in your proposal. Open the guidance for What, Why and How.</div>
+                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-1" name="secAssessment" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-1">Has a security assessment been conducted on this product?</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – security assessment results, Govassure.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#has-a-security-assessment-been-conducted-on-this-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-2" name="secRisks" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-2">Have any security risks been captured?</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – record and manage risks.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#have-any-security-risks-been-captured" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-3" name="secIncidentResponse" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-3">Does the product detect, log and respond to security incidents?</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – incident handling for public-facing products.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#does-the-product-include-the-capability-to-detect-log-and-respond-to-security-incidents" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-4" name="secSOC" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-4">Can the product integrate into the Justice Digital Security Operations Centre?</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – SOC integration, continuous improvement.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#can-the-product-integrate-into-the-justice-digital-security-operations-centre" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-5" name="secCrypto" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-5">Is this product using safe cryptography? (e.g. Quantum safe)</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – post-quantum cryptography, NCSC PQC.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-this-product-using-safe-cryptography-eg-quantum-safe" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="sec-6" name="secSecureByDesign" type="checkbox" value="yes">
+                    <label class="govuk-label govuk-checkboxes__label" for="sec-6">Is security in-built? (Secure by Design)</label>
+                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – Secure by Design, government best practice.</span>
+                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-security-in-built-secure-by-design" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <p class="govuk-body">
+              <a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html" class="govuk-link" rel="noopener noreferrer" target="_blank">Full TDA Security Alignment guidance (opens in new tab)</a>
+            </p>
+            <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="govuk-template__footer">
+    <div class="govuk-footer">
+      <div class="govuk-width-container">
+        <div class="govuk-footer__meta">
+          <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+            <span class="govuk-footer__licence-description">This is a prototype. It is not a live government service.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>window.GOVUKFrontend.initAll()</script>
+</body>
+</html>
