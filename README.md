@@ -8,9 +8,9 @@ A static prototype of a GOV.UK-style service for submitting proposals to a Techn
 
 - **Start page** (`/`) – Explains the service and has a “Start now” button.
 - **First step** (`/submission/what-is-it-for.html`) – Form asking what the submission is for, project/service name, brief description, and your name or team.
-- **Architectural alignment** (`/submission/architecture.html`) – Checklist for each TDA architectural criterion with links to the relevant section of [MoJ TDA Architectural Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html).
-- **Security alignment** (`/submission/security.html`) – Checklist for each TDA security criterion with links to [MoJ TDA Security Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html).
-- **Data alignment** (`/submission/data.html`) – Checklist for each TDA data criterion with links to [MoJ TDA Data Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html).
+- **Architectural alignment** (`/submission/architecture.html`) – RAG checklist (Green | Amber | Red) for each TDA architectural criterion, with links to [MoJ TDA Architectural Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html).
+- **Security alignment** (`/submission/security.html`) – RAG checklist (Green | Amber | Red) for each TDA security criterion, with links to [MoJ TDA Security Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html).
+- **Data alignment** (`/submission/data.html`) – RAG checklist (Green | Amber | Red) for each TDA data criterion, with links to [MoJ TDA Data Alignment](https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html).
 - **Choose a slot** (`/submission/choose-date.html`) – Calendar picker for TDA slots (Wednesdays only). Green = available, red = full. User selects a preferred Wednesday date.
 - **Confirmation** (`/submission/received.html`) – Message that the submission was received (no data is actually saved).
 
@@ -63,7 +63,7 @@ public/
     data.html            # Data alignment checklist
     choose-date.html     # Slot picker (Wednesdays, green/red)
     received.html        # Confirmation (no data stored)
-  stylesheets/            # GOV.UK Frontend CSS, tda-calendar.css (slot colours)
+  stylesheets/            # GOV.UK Frontend CSS, tda-rag.css (Green/Amber/Red), tda-calendar.css
   javascripts/           # GOV.UK Frontend JS
   assets/                # Fonts and images (favicon, etc.)
 ```

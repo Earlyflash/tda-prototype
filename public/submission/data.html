@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d70b8">
   <link rel="stylesheet" href="../stylesheets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="../stylesheets/tda-rag.css">
   <link rel="icon" sizes="48x48" href="../assets/images/favicon.ico">
   <link rel="mask-icon" href="../assets/images/govuk-mask-icon.svg" color="#1d70b8">
   <link rel="apple-touch-icon" href="../assets/images/govuk-apple-touch-icon-180x180.png">
@@ -46,38 +47,97 @@
         <div class="govuk-grid-column-two-thirds">
           <a href="security.html" class="govuk-back-link">Back</a>
           <h1 class="govuk-heading-xl">Data alignment</h1>
-          <p class="govuk-body">Confirm you have addressed each criterion in your submission. Use the guidance links for full details on what to include.</p>
+          <p class="govuk-body">Rate each criterion for your submission. Use the guidance links for full details on what to include.</p>
+            <p id="data-rag-hint" class="govuk-hint tda-rag-legend">Green = met, Amber = partially met, Red = not met</p>
           <form action="choose-date.html" method="get">
-            <div class="govuk-form-group">
-              <fieldset class="govuk-fieldset">
-                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                  <h2 class="govuk-fieldset__heading">Checklist</h2>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="data-1-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Is data created or maintained by the product treated as an asset (product)?</h2>
                 </legend>
-                <div id="data-hint" class="govuk-hint">Tick each item when you have addressed it in your proposal. Open the guidance for What, Why and How.</div>
-                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="data-1" name="dataAsset" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="data-1">Is data created or maintained by the product treated as an asset (product)?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 10 – data lifecycle, use outside system.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-data-created-or-maintained-by-the-product-treated-as-an-asset-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <span id="data-1-hint" class="govuk-hint">TCoP 10 – data lifecycle, use outside system.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-data-created-or-maintained-by-the-product-treated-as-an-asset-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-1-green" name="dataAsset" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="data-1-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="data-2" name="dataShareable" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="data-2">Is data accessible and shareable?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 10 – who data is shared with, APIs, agreements.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-data-accessible-and-shareable" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-1-amber" name="dataAsset" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="data-1-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="data-3" name="dataAuth" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="data-3">Is access to data authenticated and authorised appropriately?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 &amp; 10 – auth, clearance, Catalogue / Find MOJ Data.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-access-to-data-authenticated-and-authorised-appropriately" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-1-red" name="dataAsset" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="data-1-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="data-4" name="dataRegulations" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="data-4">Are you meeting relevant data regulations?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 10 – DPIA, GDPR, data sharing agreements.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#are-you-meeting-relevant-data-regulations" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="data-2-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Is data accessible and shareable?</h2>
+                </legend>
+                <span id="data-2-hint" class="govuk-hint">TCoP 10 – who data is shared with, APIs, agreements.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-data-accessible-and-shareable" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-2-green" name="dataShareable" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="data-2-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-2-amber" name="dataShareable" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="data-2-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-2-red" name="dataShareable" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="data-2-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="data-3-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Is access to data authenticated and authorised appropriately?</h2>
+                </legend>
+                <span id="data-3-hint" class="govuk-hint">TCoP 6 &amp; 10 – auth, clearance, Catalogue / Find MOJ Data.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#is-access-to-data-authenticated-and-authorised-appropriately" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-3-green" name="dataAuth" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="data-3-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-3-amber" name="dataAuth" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="data-3-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-3-red" name="dataAuth" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="data-3-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="data-4-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Are you meeting relevant data regulations?</h2>
+                </legend>
+                <span id="data-4-hint" class="govuk-hint">TCoP 10 – DPIA, GDPR, data sharing agreements.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-data-alignment.html#are-you-meeting-relevant-data-regulations" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-4-green" name="dataRegulations" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="data-4-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-4-amber" name="dataRegulations" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="data-4-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="data-4-red" name="dataRegulations" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="data-4-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
                 </div>
               </fieldset>

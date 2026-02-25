@@ -47,58 +47,166 @@
         <div class="govuk-grid-column-two-thirds">
           <a href="what-is-it-for.html" class="govuk-back-link">Back</a>
           <h1 class="govuk-heading-xl">Architectural alignment</h1>
-          <p class="govuk-body">Confirm you have addressed each criterion in your submission. Use the guidance links for full details on what to include.</p>
+          <p class="govuk-body">Rate each criterion for your submission. Use the guidance links for full details on what to include.</p>
+            <p id="arch-rag-hint" class="govuk-hint tda-rag-legend">Green = met, Amber = partially met, Red = not met</p>
           <form action="security.html" method="get">
-            <div class="govuk-form-group">
-              <fieldset class="govuk-fieldset">
-                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                  <h2 class="govuk-fieldset__heading">Checklist</h2>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-1-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Re-use before buy, buy before build</h2>
                 </legend>
-                <div id="arch-hint" class="govuk-hint">Tick each item when you have addressed it in your proposal. Open the guidance for What, Why and How.</div>
-                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-1" name="archReuse" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-1">
-                      Re-use before buy, buy before build
-                    </label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 8 &amp; 11 – user need, build vs buy, contractual limitations.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#re-use-before-buy-buy-before-build" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <span id="arch-1-hint" class="govuk-hint">TCoP 8 &amp; 11 – user need, build vs buy, contractual limitations.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#re-use-before-buy-buy-before-build" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-1-green" name="archReuse" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-1-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-2" name="archConfigure" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-2">Configure, not customise to improve business agility</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 9 – adaptable solution, integration, customisation rationale.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#configure-not-customise-to-improve-business-agility" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-1-amber" name="archReuse" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-1-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-3" name="archUserled" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-3">User-led to meet user needs</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 1 – user research, impact on proposal.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#user-led-to-meet-user-needs" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-1-red" name="archReuse" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-1-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-4" name="archCloud" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-4">Cloud First</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 5 – cloud considered first, hosting strategy, business case.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#cloud-first" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-2-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Configure, not customise to improve business agility</h2>
+                </legend>
+                <span id="arch-2-hint" class="govuk-hint">TCoP 9 – adaptable solution, integration, customisation rationale.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#configure-not-customise-to-improve-business-agility" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-2-green" name="archConfigure" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-2-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-5" name="archDiversity" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-5">Control technical diversity, simplifies the estate</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 8 – integration, minimise technologies.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#control-technical-diversity-simplifies-the-estate" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-2-amber" name="archConfigure" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-2-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-6" name="archObsolescence" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-6">Manage obsolescence to reduce technical debt</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 9 &amp; 11 – replacing obsolete tech, maintenance cost.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#manage-obsolescence-to-reduce-technical-debt" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-2-red" name="archConfigure" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-2-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="arch-7" name="archOpenStandards" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="arch-7">Use open standards</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 4 – open standards and data in your solution.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#use-open-standards" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-3-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">User-led to meet user needs</h2>
+                </legend>
+                <span id="arch-3-hint" class="govuk-hint">TCoP 1 – user research, impact on proposal.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#user-led-to-meet-user-needs" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-3-green" name="archUserled" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-3-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-3-amber" name="archUserled" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-3-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-3-red" name="archUserled" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-3-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-4-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Cloud First</h2>
+                </legend>
+                <span id="arch-4-hint" class="govuk-hint">TCoP 5 – cloud considered first, hosting strategy, business case.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#cloud-first" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-4-green" name="archCloud" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-4-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-4-amber" name="archCloud" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-4-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-4-red" name="archCloud" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-4-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-5-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Control technical diversity, simplifies the estate</h2>
+                </legend>
+                <span id="arch-5-hint" class="govuk-hint">TCoP 8 – integration, minimise technologies.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#control-technical-diversity-simplifies-the-estate" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-5-green" name="archDiversity" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-5-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-5-amber" name="archDiversity" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-5-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-5-red" name="archDiversity" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-5-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-6-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Manage obsolescence to reduce technical debt</h2>
+                </legend>
+                <span id="arch-6-hint" class="govuk-hint">TCoP 9 &amp; 11 – replacing obsolete tech, maintenance cost.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#manage-obsolescence-to-reduce-technical-debt" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-6-green" name="archObsolescence" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-6-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-6-amber" name="archObsolescence" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-6-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-6-red" name="archObsolescence" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-6-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="arch-7-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Use open standards</h2>
+                </legend>
+                <span id="arch-7-hint" class="govuk-hint">TCoP 4 – open standards and data in your solution.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#use-open-standards" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-7-green" name="archOpenStandards" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="arch-7-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-7-amber" name="archOpenStandards" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="arch-7-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="arch-7-red" name="archOpenStandards" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="arch-7-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
                 </div>
               </fieldset>

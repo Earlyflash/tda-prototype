@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d70b8">
   <link rel="stylesheet" href="../stylesheets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="../stylesheets/tda-rag.css">
   <link rel="icon" sizes="48x48" href="../assets/images/favicon.ico">
   <link rel="mask-icon" href="../assets/images/govuk-mask-icon.svg" color="#1d70b8">
   <link rel="apple-touch-icon" href="../assets/images/govuk-apple-touch-icon-180x180.png">
@@ -46,50 +47,143 @@
         <div class="govuk-grid-column-two-thirds">
           <a href="architecture.html" class="govuk-back-link">Back</a>
           <h1 class="govuk-heading-xl">Security alignment</h1>
-          <p class="govuk-body">Confirm you have addressed each criterion in your submission. The current GOV.UK security standard is GovS007. Use the guidance links for full details.</p>
+          <p class="govuk-body">Rate each criterion for your submission. The current GOV.UK security standard is GovS007. Use the guidance links for full details.</p>
+            <p id="sec-rag-hint" class="govuk-hint tda-rag-legend">Green = met, Amber = partially met, Red = not met</p>
           <form action="data.html" method="get">
-            <div class="govuk-form-group">
-              <fieldset class="govuk-fieldset">
-                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                  <h2 class="govuk-fieldset__heading">Checklist</h2>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-1-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Has a security assessment been conducted on this product?</h2>
                 </legend>
-                <div id="sec-hint" class="govuk-hint">Tick each item when you have addressed it in your proposal. Open the guidance for What, Why and How.</div>
-                <div class="govuk-checkboxes" data-module="govuk-checkboxes">
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-1" name="secAssessment" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-1">Has a security assessment been conducted on this product?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – security assessment results, Govassure.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#has-a-security-assessment-been-conducted-on-this-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <span id="sec-1-hint" class="govuk-hint">TCoP 6 – security assessment results, Govassure.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#has-a-security-assessment-been-conducted-on-this-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-1-green" name="secAssessment" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-1-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-2" name="secRisks" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-2">Have any security risks been captured?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – record and manage risks.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#have-any-security-risks-been-captured" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-1-amber" name="secAssessment" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-1-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-3" name="secIncidentResponse" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-3">Does the product detect, log and respond to security incidents?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – incident handling for public-facing products.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#does-the-product-include-the-capability-to-detect-log-and-respond-to-security-incidents" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-1-red" name="secAssessment" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-1-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-4" name="secSOC" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-4">Can the product integrate into the Justice Digital Security Operations Centre?</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – SOC integration, continuous improvement.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#can-the-product-integrate-into-the-justice-digital-security-operations-centre" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-2-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Have any security risks been captured?</h2>
+                </legend>
+                <span id="sec-2-hint" class="govuk-hint">TCoP 6 – record and manage risks.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#have-any-security-risks-been-captured" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-2-green" name="secRisks" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-2-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-5" name="secCrypto" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-5">Is this product using safe cryptography? (e.g. Quantum safe)</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – post-quantum cryptography, NCSC PQC.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-this-product-using-safe-cryptography-eg-quantum-safe" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-2-amber" name="secRisks" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-2-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
                   </div>
-                  <div class="govuk-checkboxes__item">
-                    <input class="govuk-checkboxes__input" id="sec-6" name="secSecureByDesign" type="checkbox" value="yes">
-                    <label class="govuk-label govuk-checkboxes__label" for="sec-6">Is security in-built? (Secure by Design)</label>
-                    <span class="govuk-hint govuk-checkboxes__hint">TCoP 6 – Secure by Design, government best practice.</span>
-                    <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-security-in-built-secure-by-design" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-2-red" name="secRisks" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-2-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-3-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Does the product detect, log and respond to security incidents?</h2>
+                </legend>
+                <span id="sec-3-hint" class="govuk-hint">TCoP 6 – incident handling for public-facing products.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#does-the-product-include-the-capability-to-detect-log-and-respond-to-security-incidents" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-3-green" name="secIncidentResponse" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-3-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-3-amber" name="secIncidentResponse" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-3-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-3-red" name="secIncidentResponse" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-3-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-4-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Can the product integrate into the Justice Digital Security Operations Centre?</h2>
+                </legend>
+                <span id="sec-4-hint" class="govuk-hint">TCoP 6 – SOC integration, continuous improvement.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#can-the-product-integrate-into-the-justice-digital-security-operations-centre" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-4-green" name="secSOC" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-4-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-4-amber" name="secSOC" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-4-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-4-red" name="secSOC" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-4-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-5-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Is this product using safe cryptography? (e.g. Quantum safe)</h2>
+                </legend>
+                <span id="sec-5-hint" class="govuk-hint">TCoP 6 – post-quantum cryptography, NCSC PQC.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-this-product-using-safe-cryptography-eg-quantum-safe" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-5-green" name="secCrypto" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-5-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-5-amber" name="secCrypto" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-5-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-5-red" name="secCrypto" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-5-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group tda-rag-criterion">
+              <fieldset class="govuk-fieldset" aria-describedby="sec-6-hint">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                  <h2 class="govuk-fieldset__heading">Is security in-built? (Secure by Design)</h2>
+                </legend>
+                <span id="sec-6-hint" class="govuk-hint">TCoP 6 – Secure by Design, government best practice.</span>
+                <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-security-in-built-secure-by-design" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
+                <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-6-green" name="secSecureByDesign" type="radio" value="green">
+                    <label class="govuk-label govuk-radios__label" for="sec-6-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-6-amber" name="secSecureByDesign" type="radio" value="amber">
+                    <label class="govuk-label govuk-radios__label" for="sec-6-amber"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-amber" aria-hidden="true"></span>Amber</span></label>
+                  </div>
+                  <div class="govuk-radios__item">
+                    <input class="govuk-radios__input" id="sec-6-red" name="secSecureByDesign" type="radio" value="red">
+                    <label class="govuk-label govuk-radios__label" for="sec-6-red"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-red" aria-hidden="true"></span>Red</span></label>
                   </div>
                 </div>
               </fieldset>
