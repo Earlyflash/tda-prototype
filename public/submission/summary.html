@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <title>Check your answers - Technical Design Authority - GOV.UK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d70b8">
+  <link rel="stylesheet" href="../stylesheets/govuk-frontend.min.css">
+  <link rel="stylesheet" href="../stylesheets/tda-rag.css">
+  <link rel="icon" sizes="48x48" href="../assets/images/favicon.ico">
+  <link rel="mask-icon" href="../assets/images/govuk-mask-icon.svg" color="#1d70b8">
+  <link rel="apple-touch-icon" href="../assets/images/govuk-apple-touch-icon-180x180.png">
+</head>
+<body class="govuk-template__body">
+  <script>
+    document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+  </script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <header class="govuk-template__header">
+    <div class="govuk-header">
+      <div class="govuk-header__container govuk-width-container">
+        <div class="govuk-header__logo">
+          <a href="https://www.gov.uk" class="govuk-header__link govuk-header__link--homepage">
+            <span class="govuk-header__logotype">
+              <svg role="img" focusable="false" class="govuk-header__logotype-crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 97" height="32" width="36">
+                <path fill="currentColor" d="M25 30.2c0 1 .3 1.8.8 2.5s1.2 1.1 2 1.4l.6.2v-8.6c-1 .2-1.8.5-2.4 1s-1 1.2-1 2.1v.4z"/>
+                <path fill="currentColor" d="M25 30.2c0-1 .3-1.8.8-2.5s1.2-1.1 2-1.4l.6-.2v8.6c-1-.2-1.8-.5-2.4-1s-1-1.2-1-2.1v-.4z"/>
+                <path fill="currentColor" d="M66 1.3L34.2 41.6h8.4L66 18.4l23.4 23.2h8.4L66 1.3z"/>
+                <path fill="currentColor" d="M.8 91.9l14.2-43.5 8.4 8.4L.8 91.9zm22.6-43.5l14.2 43.5 8.4-8.4-22.6-35.1zm63.2 0l14.2 43.5 8.4-8.4-22.6-35.1zM66 18.4v73.2l32.8-50.4h-8.4L66 18.4zm0 73.2L33.2 41.6h-8.4L66 91.6V18.4z"/>
+              </svg>
+              <span class="govuk-header__logotype-text">GOV.UK</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag">Prototype</strong>
+        <span class="govuk-phase-banner__text">This is a prototype. It does not store or process any data.</span>
+      </p>
+    </div>
+    <main class="govuk-main-wrapper govuk-main-wrapper--l" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <a href="choose-date.html" class="govuk-back-link" id="summary-back-link">Back</a>
+          <h1 class="govuk-heading-xl">Check your answers</h1>
+          <p id="summary-no-data" class="govuk-body govuk-!-display-none">You have not entered any answers. <a href="what-is-it-for.html" class="govuk-link">Start from the beginning</a>.</p>
+          <div id="summary-content">
+            <dl class="govuk-summary-list govuk-!-margin-bottom-6">
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">What is the submission for?</dt>
+                <dd class="govuk-summary-list__value" id="sum-title">—</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Project or service name</dt>
+                <dd class="govuk-summary-list__value" id="sum-projectName">—</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Brief description</dt>
+                <dd class="govuk-summary-list__value" id="sum-description">—</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Your name or team</dt>
+                <dd class="govuk-summary-list__value" id="sum-submitter">—</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Preferred slot</dt>
+                <dd class="govuk-summary-list__value" id="sum-slotDate">—</dd>
+              </div>
+            </dl>
+            <h2 class="govuk-heading-m">Architectural alignment</h2>
+            <table class="govuk-table" id="table-arch">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Criterion</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Rating</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body"></tbody>
+            </table>
+            <h2 class="govuk-heading-m govuk-!-margin-top-6">Security alignment</h2>
+            <table class="govuk-table" id="table-sec">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Criterion</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Rating</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body"></tbody>
+            </table>
+            <h2 class="govuk-heading-m govuk-!-margin-top-6">Data alignment</h2>
+            <table class="govuk-table" id="table-data">
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Criterion</th>
+                  <th scope="col" class="govuk-table__header govuk-table__header--numeric">Rating</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body"></tbody>
+            </table>
+            <form action="received.html" method="get" class="govuk-!-margin-top-6">
+              <button type="submit" class="govuk-button" data-module="govuk-button">Confirm and submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="govuk-template__footer">
+    <div class="govuk-footer">
+      <div class="govuk-width-container">
+        <div class="govuk-footer__meta">
+          <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+            <span class="govuk-footer__licence-description">This is a prototype. It is not a live government service.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>
+    (function() {
+      var params = {};
+      function parseQuery(str) {
+        var out = {};
+        if (!str) return out;
+        str.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          var name = decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '));
+          out[name] = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+        });
+        return out;
+      }
+      var search = window.location.search.slice(1);
+      var stored = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('tda-params') : null;
+      if (search) params = parseQuery(search);
+      if (stored && (!search || !params.title && !params.slotDate)) params = parseQuery(stored);
+      var backLink = document.getElementById('summary-back-link');
+      if (backLink) backLink.href = 'choose-date.html' + (stored ? '?' + stored : '');
+      function val(name) { return params[name] || ''; }
+      function hasAny() {
+        return val('title') || val('archReuse') || val('secAssessment') || val('dataAsset') || val('slotDate');
+      }
+      if (!hasAny()) {
+        document.getElementById('summary-no-data').classList.remove('govuk-!-display-none');
+        document.getElementById('summary-content').classList.add('govuk-!-display-none');
+        return;
+      }
+      document.getElementById('sum-title').textContent = val('title') || '—';
+      document.getElementById('sum-projectName').textContent = val('projectName') || '—';
+      document.getElementById('sum-description').textContent = val('description') || '—';
+      document.getElementById('sum-submitter').textContent = val('submitter') || '—';
+      var slotDate = val('slotDate');
+      if (slotDate) {
+        try {
+          var d = new Date(slotDate + 'T12:00:00');
+          document.getElementById('sum-slotDate').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        } catch (e) {
+          document.getElementById('sum-slotDate').textContent = slotDate;
+        }
+      }
+      function ratingCell(v) {
+        var span = document.createElement('span');
+        span.className = 'tda-rag-label';
+        var dot = document.createElement('span');
+        dot.setAttribute('aria-hidden', 'true');
+        dot.className = 'tda-rag-dot tda-rag-' + (v === 'green' ? 'green' : v === 'amber' ? 'amber' : 'red');
+        span.appendChild(dot);
+        span.appendChild(document.createTextNode(v.charAt(0).toUpperCase() + v.slice(1)));
+        return span;
+      }
+      function addRow(tbody, criterion, rating) {
+        var tr = document.createElement('tr');
+        tr.className = 'govuk-table__row';
+        var td1 = document.createElement('td');
+        td1.className = 'govuk-table__cell';
+        td1.textContent = criterion;
+        var td2 = document.createElement('td');
+        td2.className = 'govuk-table__cell govuk-table__cell--numeric';
+        if (rating) td2.appendChild(ratingCell(rating));
+        else td2.textContent = '—';
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+      }
+      var arch = [
+        ['Re-use before buy, buy before build', val('archReuse')],
+        ['Configure, not customise', val('archConfigure')],
+        ['User-led to meet user needs', val('archUserled')],
+        ['Cloud First', val('archCloud')],
+        ['Control technical diversity', val('archDiversity')],
+        ['Manage obsolescence', val('archObsolescence')],
+        ['Use open standards', val('archOpenStandards')]
+      ];
+      arch.forEach(function(r) { addRow(document.querySelector('#table-arch tbody'), r[0], r[1]); });
+      var sec = [
+        ['Security assessment conducted', val('secAssessment')],
+        ['Security risks captured', val('secRisks')],
+        ['Detect, log and respond to incidents', val('secIncidentResponse')],
+        ['Integrate with Justice Digital SOC', val('secSOC')],
+        ['Safe cryptography (e.g. quantum safe)', val('secCrypto')],
+        ['Secure by Design', val('secSecureByDesign')]
+      ];
+      sec.forEach(function(r) { addRow(document.querySelector('#table-sec tbody'), r[0], r[1]); });
+      var data = [
+        ['Data treated as asset', val('dataAsset')],
+        ['Data accessible and shareable', val('dataShareable')],
+        ['Access authenticated and authorised', val('dataAuth')],
+        ['Meeting data regulations', val('dataRegulations')]
+      ];
+      data.forEach(function(r) { addRow(document.querySelector('#table-data tbody'), r[0], r[1]); });
+    })();
+  </script>
+  <script>window.GOVUKFrontend.initAll()</script>
+</body>
+</html>

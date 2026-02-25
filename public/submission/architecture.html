@@ -49,7 +49,7 @@
           <h1 class="govuk-heading-xl">Architectural alignment</h1>
           <p class="govuk-body">Rate each criterion for your submission. Use the guidance links for full details on what to include.</p>
             <p id="arch-rag-hint" class="govuk-hint tda-rag-legend">Green = met, Amber = partially met, Red = not met</p>
-          <form action="security.html" method="get">
+          <form action="security.html" method="get" id="tda-form">
             <div class="govuk-form-group tda-rag-criterion">
               <fieldset class="govuk-fieldset" aria-describedby="arch-1-hint">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
@@ -59,7 +59,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#re-use-before-buy-buy-before-build" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-1-green" name="archReuse" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-1-green" name="archReuse" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-1-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -82,7 +82,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#configure-not-customise-to-improve-business-agility" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-2-green" name="archConfigure" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-2-green" name="archConfigure" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-2-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -105,7 +105,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#user-led-to-meet-user-needs" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-3-green" name="archUserled" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-3-green" name="archUserled" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-3-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -128,7 +128,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#cloud-first" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-4-green" name="archCloud" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-4-green" name="archCloud" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-4-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -151,7 +151,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#control-technical-diversity-simplifies-the-estate" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-5-green" name="archDiversity" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-5-green" name="archDiversity" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-5-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -174,7 +174,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#manage-obsolescence-to-reduce-technical-debt" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-6-green" name="archObsolescence" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-6-green" name="archObsolescence" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-6-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -197,7 +197,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-architectural-alignment.html#use-open-standards" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="arch-7-green" name="archOpenStandards" type="radio" value="green">
+                    <input class="govuk-radios__input" id="arch-7-green" name="archOpenStandards" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="arch-7-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -232,6 +232,50 @@
     </div>
   </footer>
   <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('tda-form');
+      if (!form) return;
+      function parseQ(s) {
+        var o = {};
+        if (!s) return o;
+        s.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          o[decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '))] = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+        });
+        return o;
+      }
+      function toQuery(o) {
+        return Object.keys(o).map(function(k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&');
+      }
+      var q = window.location.search.slice(1);
+      if (q && typeof sessionStorage !== 'undefined') sessionStorage.setItem('tda-params', q);
+      var source = q || (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('tda-params') : '') || '';
+      if (source) {
+        source.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          var name = decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '));
+          if (form.elements[name]) return;
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+          form.appendChild(input);
+        });
+      }
+      form.addEventListener('submit', function(e) {
+        if (typeof sessionStorage === 'undefined') return;
+        e.preventDefault();
+        var data = parseQ(sessionStorage.getItem('tda-params') || '');
+        var fd = new FormData(form);
+        fd.forEach(function(value, key) { data[key] = value; });
+        sessionStorage.setItem('tda-params', toQuery(data));
+        window.location.href = 'security.html';
+      });
+    })();
+  </script>
   <script>window.GOVUKFrontend.initAll()</script>
 </body>
 </html>

@@ -19,32 +19,27 @@ A static prototype of a GOV.UK-style service for submitting proposals to a Techn
 The site must be served over HTTP so that GOV.UK Frontend assets (fonts, etc.) load correctly. Do not rely on opening the HTML files directly from the file system.
 
 1. From the project root:
-   ```bash
+  ```bash
    npm start
-   ```
+  ```
 2. Open the URL shown (e.g. `http://localhost:3000`) in your browser.
 
 Alternatively, use any static file server that serves the `public` directory as the document root.
 
-## Deploying to Cloudflare Workers
-
-The prototype can be hosted on [Cloudflare Workers](https://workers.cloudflare.com/) as a static site (assets only, no Worker script). You get a free `*.workers.dev` subdomain.
+sets only, no Worker script). You get a free `*.workers.dev` subdomain.
 
 1. Install dependencies (includes Wrangler):
-   ```bash
+  ```bash
    npm install
-   ```
-
+  ```
 2. Log in to Cloudflare (one-off):
-   ```bash
+  ```bash
    npx wrangler login
-   ```
-
+  ```
 3. Deploy:
-   ```bash
+  ```bash
    npm run deploy
-   ```
-
+  ```
 4. Wrangler will print your live URL (e.g. `https://tda-prototype.<your-subdomain>.workers.dev`).
 
 **Optional:** To use a custom domain, add it in the [Cloudflare dashboard](https://dash.cloudflare.com/) under Workers & Pages → your worker → Settings → Domains & Routes, or configure it in `wrangler.toml` (see [Custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)).
@@ -52,6 +47,10 @@ The prototype can be hosted on [Cloudflare Workers](https://workers.cloudflare.c
 Configuration is in `wrangler.toml`: the `public` directory is published as static assets, with a GDS-style 404 page for missing routes.
 
 ## Project structure
+
+## Deploying to Cloudflare Workers
+
+The prototype can be hosted on [Cloudflare Workers](https://workers.cloudflare.com/) as a static site (as
 
 ```
 public/

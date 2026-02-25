@@ -53,7 +53,7 @@
             <p class="govuk-body-s govuk-!-margin-top-1"><span class="tda-legend-full" aria-hidden="true"></span> Red = full (no slots)</p>
           </div>
 
-          <form action="received.html" method="get">
+          <form action="summary.html" method="get" id="tda-form">
             <div class="govuk-form-group govuk-!-margin-top-6">
               <fieldset class="govuk-fieldset">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
@@ -62,7 +62,7 @@
                 <div id="slot-hint" class="govuk-hint">Select one date. The calendar below shows all Wednesdays: green boxes are available, red boxes are already full.</div>
                 <div class="govuk-radios" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="slot-1" name="slotDate" type="radio" value="2026-03-04" aria-describedby="slot-1-item-hint">
+                    <input class="govuk-radios__input" id="slot-1" name="slotDate" type="radio" value="2026-03-04" aria-describedby="slot-1-item-hint" required>
                     <label class="govuk-label govuk-radios__label" for="slot-1">Wednesday 4 March 2026</label>
                     <span id="slot-1-item-hint" class="govuk-hint govuk-radios__hint">Available</span>
                   </div>
@@ -166,6 +166,38 @@
     </div>
   </footer>
   <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('tda-form');
+      if (!form) return;
+      var q = window.location.search.slice(1);
+      if (q) sessionStorage.setItem('tda-params', q);
+      var source = q || sessionStorage.getItem('tda-params') || '';
+      if (source) {
+        source.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          var name = decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '));
+          if (form.elements[name]) return;
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+          form.appendChild(input);
+        });
+      }
+      form.addEventListener('submit', function(e) {
+        var slot = document.querySelector('input[name="slotDate"]:checked');
+        if (slot && typeof sessionStorage !== 'undefined') {
+          e.preventDefault();
+          var stored = sessionStorage.getItem('tda-params') || '';
+          var extra = (stored ? '&' : '') + 'slotDate=' + encodeURIComponent(slot.value);
+          sessionStorage.setItem('tda-params', stored + extra);
+          window.location.href = 'summary.html';
+        }
+      });
+    })();
+  </script>
   <script>window.GOVUKFrontend.initAll()</script>
 </body>
 </html>

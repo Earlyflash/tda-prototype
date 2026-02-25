@@ -49,7 +49,7 @@
           <h1 class="govuk-heading-xl">Security alignment</h1>
           <p class="govuk-body">Rate each criterion for your submission. The current GOV.UK security standard is GovS007. Use the guidance links for full details.</p>
             <p id="sec-rag-hint" class="govuk-hint tda-rag-legend">Green = met, Amber = partially met, Red = not met</p>
-          <form action="data.html" method="get">
+          <form action="data.html" method="get" id="tda-form">
             <div class="govuk-form-group tda-rag-criterion">
               <fieldset class="govuk-fieldset" aria-describedby="sec-1-hint">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
@@ -59,7 +59,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#has-a-security-assessment-been-conducted-on-this-product" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-1-green" name="secAssessment" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-1-green" name="secAssessment" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-1-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -82,7 +82,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#have-any-security-risks-been-captured" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-2-green" name="secRisks" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-2-green" name="secRisks" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-2-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -105,7 +105,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#does-the-product-include-the-capability-to-detect-log-and-respond-to-security-incidents" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-3-green" name="secIncidentResponse" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-3-green" name="secIncidentResponse" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-3-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -128,7 +128,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#can-the-product-integrate-into-the-justice-digital-security-operations-centre" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-4-green" name="secSOC" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-4-green" name="secSOC" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-4-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -151,7 +151,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-this-product-using-safe-cryptography-eg-quantum-safe" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-5-green" name="secCrypto" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-5-green" name="secCrypto" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-5-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -174,7 +174,7 @@
                 <p class="govuk-body-s govuk-!-margin-top-1"><a href="https://technical-guidance.service.justice.gov.uk/documentation/governance/tda-security-alignment.html#is-security-in-built-secure-by-design" class="govuk-link" rel="noopener noreferrer" target="_blank">Read guidance (opens in new tab)</a></p>
                 <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
                   <div class="govuk-radios__item">
-                    <input class="govuk-radios__input" id="sec-6-green" name="secSecureByDesign" type="radio" value="green">
+                    <input class="govuk-radios__input" id="sec-6-green" name="secSecureByDesign" type="radio" value="green" required>
                     <label class="govuk-label govuk-radios__label" for="sec-6-green"><span class="tda-rag-label"><span class="tda-rag-dot tda-rag-green" aria-hidden="true"></span>Green</span></label>
                   </div>
                   <div class="govuk-radios__item">
@@ -209,6 +209,53 @@
     </div>
   </footer>
   <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('tda-form');
+      if (!form) return;
+      function parseQ(s) {
+        var o = {};
+        if (!s) return o;
+        s.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          o[decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '))] = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+        });
+        return o;
+      }
+      function toQuery(o) {
+        return Object.keys(o).map(function(k) { return encodeURIComponent(k) + '=' + encodeURIComponent(o[k]); }).join('&');
+      }
+      var q = window.location.search.slice(1);
+      if (typeof sessionStorage !== 'undefined') {
+        var merged = Object.assign({}, parseQ(sessionStorage.getItem('tda-params')), parseQ(q));
+        if (Object.keys(merged).length) sessionStorage.setItem('tda-params', toQuery(merged));
+      }
+      var source = q || (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('tda-params') : '') || '';
+      if (source) {
+        source.split('&').forEach(function(pair) {
+          var idx = pair.indexOf('=');
+          if (idx === -1) return;
+          var name = decodeURIComponent(pair.slice(0, idx).replace(/\+/g, ' '));
+          if (form.elements[name]) return;
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = decodeURIComponent(pair.slice(idx + 1).replace(/\+/g, ' '));
+          form.appendChild(input);
+        });
+      }
+      form.addEventListener('submit', function(e) {
+        if (typeof sessionStorage === 'undefined') return;
+        e.preventDefault();
+        var data = parseQ(sessionStorage.getItem('tda-params') || '');
+        var fd = new FormData(form);
+        fd.forEach(function(value, key) { data[key] = value; });
+        sessionStorage.setItem('tda-params', toQuery(data));
+        window.location.href = 'data.html';
+      });
+    })();
+  </script>
   <script>window.GOVUKFrontend.initAll()</script>
 </body>
 </html>

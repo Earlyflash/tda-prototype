@@ -45,7 +45,7 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <a href="../index.html" class="govuk-back-link">Back</a>
-          <form action="architecture.html" method="get">
+          <form action="architecture.html" method="get" id="tda-form">
             <div class="govuk-form-group">
               <h1 class="govuk-label-wrapper">
                 <label class="govuk-label govuk-label--l" for="submission-title">
@@ -55,22 +55,22 @@
               <div id="submission-title-hint" class="govuk-hint">
                 Give a short title that describes the proposal or change, for example &quot;New API for case management&quot; or &quot;Adopt PostgreSQL for reporting&quot;.
               </div>
-              <input class="govuk-input" id="submission-title" name="title" type="text" aria-describedby="submission-title-hint" autocomplete="off">
+              <input class="govuk-input" id="submission-title" name="title" type="text" aria-describedby="submission-title-hint" autocomplete="off" required>
             </div>
             <div class="govuk-form-group">
               <label class="govuk-label" for="project-name">Project or service name</label>
-              <input class="govuk-input" id="project-name" name="projectName" type="text" autocomplete="off">
+              <input class="govuk-input" id="project-name" name="projectName" type="text" autocomplete="off" required>
             </div>
             <div class="govuk-form-group">
               <label class="govuk-label" for="description">Brief description</label>
               <div id="description-hint" class="govuk-hint">
                 Summarise what you are proposing and why. You can add more detail in later steps.
               </div>
-              <textarea class="govuk-textarea" id="description" name="description" rows="5" aria-describedby="description-hint"></textarea>
+              <textarea class="govuk-textarea" id="description" name="description" rows="5" aria-describedby="description-hint" required></textarea>
             </div>
             <div class="govuk-form-group">
               <label class="govuk-label" for="submitter">Your name or team</label>
-              <input class="govuk-input" id="submitter" name="submitter" type="text" autocomplete="name">
+              <input class="govuk-input" id="submitter" name="submitter" type="text" autocomplete="name" required>
             </div>
             <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
           </form>
@@ -90,6 +90,23 @@
     </div>
   </footer>
   <script src="../javascripts/govuk-frontend.min.js"></script>
+  <script>
+    (function() {
+      var form = document.getElementById('tda-form');
+      if (!form || typeof sessionStorage === 'undefined') return;
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var data = {};
+        var fd = new FormData(form);
+        fd.forEach(function(value, key) { data[key] = value; });
+        if (Object.keys(data).length) {
+          var q = Object.keys(data).map(function(k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+          sessionStorage.setItem('tda-params', q);
+        }
+        window.location.href = 'architecture.html';
+      });
+    })();
+  </script>
   <script>window.GOVUKFrontend.initAll()</script>
 </body>
 </html>
